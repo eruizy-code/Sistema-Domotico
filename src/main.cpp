@@ -36,6 +36,9 @@
 
 #define OLED_WIDTH    128
 #define OLED_HEIGHT   64
+#define CANAL_FAN 14
+#define FREQ_FAN  25000
+#define RES_FAN   8
 
 // ========================================================
 // OBJETOS
@@ -502,7 +505,7 @@ void controlVentilador() {
   }
 
   // En ESP32 Core 3.x se usa ledcWrite sobre el pin adjuntado en setup()
-  ledcWrite(PIN_FAN, (uint32_t)pwmFan);
+  ledcWrite(CANAL_FAN, (uint32_t)pwmFan);
 }
 
 void controlLuz() {
@@ -655,9 +658,9 @@ void setup() {
   digitalWrite(PIN_BUZZER, LOW);
 
   // Adjuntar PWM LEDC al pin del ventilador (25 kHz, 8 bits: 0-255)
-  ledcAttach(PIN_FAN, 25000, 8);
-  ledcWrite(PIN_FAN, 0);
-
+  ledcSetup(CANAL_FAN, FREQ_FAN, RES_FAN);
+  ledcAttachPin(PIN_FAN, CANAL_FAN);
+  ledcWrite(CANAL_FAN, 0);
   // 4. PIR interrupcion
   attachInterrupt(digitalPinToInterrupt(PIN_PIR), detectarPIR, RISING);
 
